@@ -6,6 +6,7 @@ import 'screens/auth/login_screen.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/capsule/create_capsule_screen.dart';
 import 'screens/capsule/open_capsule_screen.dart';
+import 'screens/capsule/my_capsules_screen.dart';
 import 'screens/chat/matches_screen.dart';
 import 'screens/chat/chat_screen.dart';
 import 'screens/profile/profile_screen.dart';
@@ -41,6 +42,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(path: '/my-capsules', builder: (c, s) => const MyCapsulesScreen()),
       GoRoute(path: '/matches', builder: (c, s) => const MatchesScreen()),
       GoRoute(
         path: '/chat/:matchId',

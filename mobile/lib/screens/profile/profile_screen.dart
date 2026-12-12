@@ -106,7 +106,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       _ProfileMenuTile(
                         icon: Icons.inventory_2,
                         label: 'Bıraktığım Kapsüller',
-                        onTap: () {},
+                        onTap: () => context.go('/my-capsules'),
                       ).animate().slideX(begin: 0.3, delay: 500.ms),
                       const SizedBox(height: 8),
                       _ProfileMenuTile(

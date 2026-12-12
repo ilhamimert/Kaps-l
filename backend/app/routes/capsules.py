@@ -59,10 +59,11 @@ async def unlock_capsule(
     ).eq("opener_id", current_user["id"]).execute()
 
     if existing.data:
-        # Cevap güncelle
-        db.table("capsule_unlocks").update({"reply_text": data.reply_text}).eq(
-            "id", existing.data[0]["id"]
-        ).execute()
+        # Cevap güncelle. Metinsiz yeniden açma eski cevabı silmez.
+        if data.reply_text is not None:
+            db.table("capsule_unlocks").update({"reply_text": data.reply_text}).eq(
+                "id", existing.data[0]["id"]
+            ).execute()
         return {"message": "Cevap güncellendi"}
 
     # İlk kez açılıyor

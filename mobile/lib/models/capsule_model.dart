@@ -56,3 +56,29 @@ class CapsuleModel {
     return '${(distanceMeters).toStringAsFixed(0)} m';
   }
 }
+
+class CapsuleReply {
+  final String unlockId;
+  final String capsuleId;
+  final String replyText;
+  final String authorName;
+  final String? matchId;
+
+  const CapsuleReply({
+    required this.unlockId,
+    required this.capsuleId,
+    required this.replyText,
+    required this.authorName,
+    this.matchId,
+  });
+
+  factory CapsuleReply.fromJson(Map<String, dynamic> json) {
+    return CapsuleReply(
+      unlockId: json['unlock_id'] as String,
+      capsuleId: json['capsule_id'] as String,
+      replyText: json['reply_text'] as String,
+      authorName: (json['display_name'] ?? json['username']) as String,
+      matchId: json['match_id'] as String?,
+    );
+  }
+}

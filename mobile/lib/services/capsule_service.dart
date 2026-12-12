@@ -57,6 +57,8 @@ class CapsuleService {
         .maybeSingle();
 
     if (existing != null) {
+      // Kapsülü yeniden açmak daha önce yazılan cevabı silmemeli.
+      if (replyText == null) return;
       await _client
           .from('capsule_unlocks')
           .update({'reply_text': replyText})
@@ -68,6 +70,19 @@ class CapsuleService {
         'reply_text': replyText,
       });
     }
+  }
+
+  Future<List<CapsuleReply>> getReplies() async {
+    final response = await _client.rpc('get_capsule_replies');
+    return (response as List)
+        .map((r) => CapsuleReply.fromJson(r as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<String> acceptReply(String unlockId) async {
+    final matchId =
+        await _client.rpc('accept_reply', params: {'target_unlock': unlockId});
+    return matchId as String;
   }
 
   Future<List<CapsuleModel>> getMyCapsules() async {
