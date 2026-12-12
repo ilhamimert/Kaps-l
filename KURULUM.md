@@ -27,7 +27,7 @@ https://git-scm.com/download/win adresinden indir ve kur
 2. "New Project" → İsim: `crossroads` → Şifre seç (kaydet!) → Bölge: `eu-central-1 (Frankfurt)`
 3. Proje oluşturulurken bekle (~2 dk)
 4. Sol menü → **SQL Editor** → "New query" → 
-   `d:\Masaüstü\.yen\crossroads\supabase\schema.sql` dosyasının içeriğini yapıştır → **Run**
+   `d:\Masaüstü\.yen\crossroads\supabase\schema.sql` dosyasının içeriğini yapıştır → **Run**, ardından `supabase/migrations/001_erisim_kurallari.sql` için aynısını yap
 5. Sol menü → **Authentication** → **Providers**:
    - Google: Aç → Client ID ve Secret gir (console.cloud.google.com'dan)
    - Apple: Aç → Apple Developer hesabın yoksa şimdilik kapat

@@ -33,9 +33,7 @@ class _OpenCapsuleScreenState extends State<OpenCapsuleScreen>
   Future<void> _loadCapsule() async {
     try {
       final response = await Supabase.instance.client
-          .from('capsules')
-          .select()
-          .eq('id', widget.capsuleId)
+          .rpc('get_capsule', params: {'target_id': widget.capsuleId})
           .single();
       if (mounted) {
         setState(() {
